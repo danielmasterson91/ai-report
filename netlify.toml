@@ -1,0 +1,19 @@
+# Netlify Configuration
+
+[build]
+  publish = "."
+  command = "echo 'No build needed - static HTML'"
+
+# Headers for security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+
+# Redirects and rewrites
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
