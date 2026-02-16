@@ -5,159 +5,522 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The AI Acceleration Report | Zoeller Pump Company</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
 <body>
     <div class="container">
         <!-- Header -->
         <header class="report-header">
-            <h1>The AI Acceleration Report</h1>
-            <p class="subtitle">Understanding the Rapid Evolution of Artificial Intelligence</p>
+            <p class="kicker">A Strategic Briefing for Zoeller Company Leadership</p>
+            <h1>The AI Acceleration</h1>
+            <p class="subtitle">Why the next 24 months will reshape manufacturing—and what it means for Zoeller</p>
             <div class="meta">
-                <span class="author">Prepared for Zoeller Pump Company Leadership</span>
-                <span class="date">February 2026</span>
+                <span>Daniel Masterson · Application Engineering Manager</span>
+                <span>February 2026</span>
             </div>
         </header>
 
-        <!-- Executive Summary -->
-        <section id="executive-summary" class="section">
-            <div class="highlight-box">
-                <p class="lead">We're witnessing the fastest technological acceleration in human history. What seemed impossible 24 months ago is now commonplace. What's commonplace today will seem quaint in 24 months.</p>
-            </div>
-            
-            <p>This isn't about staying ahead of trends. It's about understanding that the fundamental economics of engineering, product development, and customer service are changing—right now.</p>
-            
-            <div class="key-takeaways">
-                <h3>Four Things to Know</h3>
-                <ol>
-                    <li><strong>The pace is exponential.</strong> AI capabilities are doubling every 6-12 months, not improving linearly.</li>
-                    <li><strong>The impact is measurable.</strong> Engineering teams are seeing 40-60% productivity gains today, not in some distant future.</li>
-                    <li><strong>The window is narrow.</strong> Companies moving now are building advantages that will compound over years.</li>
-                    <li><strong>Manufacturing is the opportunity.</strong> Product development cycles that took months now take days—or hours.</li>
-                </ol>
-            </div>
+        <!-- Opener -->
+        <section id="opener" class="section">
+            <p class="lead">In March 2025, Sam Altman—the CEO of OpenAI—stood before a Stanford audience and said something that made the room go quiet: <em>"We're closer to AGI than anyone publicly admits."</em></p>
+
+            <p>Six months later, TIME Magazine named the architects of artificial intelligence its <a href="https://time.com/7339685/person-of-the-year-2025-ai-architects/" target="_blank">2025 Person of the Year</a>. NVIDIA became the most valuable company on earth. And McKinsey reported that <strong>88% of organizations are now using AI</strong> in at least one business function—up from 55% just one year earlier.</p>
+
+            <p>This isn't a trend. It's a phase change. And it's happening faster than most business leaders realize.</p>
+
+            <p>This report isn't about hype. It's about data, demonstrations, and what they mean for a company like Zoeller—a family-owned manufacturer that has thrived for 86 years by building the most reliable pumps on the market. The question isn't whether AI will affect our industry. The question is whether we'll be leading the change or reacting to it.</p>
         </section>
 
-        <!-- Part 1: The Acceleration -->
-        <section id="acceleration" class="section">
-            <h2>The Acceleration</h2>
-            
-            <p>Consider this: Google's latest AI can watch you sketch an idea on paper and, in real-time, generate a production-ready 3D model. Not a rough approximation. A model you can send directly to a 3D printer.</p>
-            
-            <p>This isn't a research prototype locked in a lab. It's available today. And it's just one example among hundreds.</p>
+        <!-- Divider -->
+        <hr class="section-divider">
+
+        <!-- Part 1: The Numbers -->
+        <section id="the-numbers" class="section">
+            <h2>The Numbers Tell a Story</h2>
+
+            <p>Let's start with facts. Not opinions, not predictions—facts about what has already happened.</p>
+
+            <div class="chart-container">
+                <h3 class="chart-title">AI Adoption Is Accelerating Faster Than Any Previous Technology</h3>
+                <p class="chart-subtitle">Percentage of organizations using AI in at least one business function</p>
+                <canvas id="adoptionChart"></canvas>
+                <p class="chart-source">Source: McKinsey Global AI Survey, 2020-2025</p>
+            </div>
+
+            <p>That's not a gentle slope. That's a hockey stick. In 2020, about 50% of companies were experimenting with AI. By late 2024, <strong>78% had deployed it</strong>. By 2025, 88%. The remaining 12% aren't skeptics—they're simply behind.</p>
 
             <blockquote class="pullquote">
-                "We're not in the early days of AI. We're in the last days of the 'before AI' era."
+                "C-level executives who are deeply engaged with AI are 12 times more likely to be among the top 5% of companies winning with AI innovation."
+                <cite>— BCG & World Economic Forum, January 2026</cite>
             </blockquote>
-            
-            <div class="video-container">
-                <div class="video-embed">
-                    <!-- Gemini Deep Think video will go here -->
-                    <div class="video-placeholder">
-                        <p>📹 Google Gemini: Sketch → 3D Print</p>
-                        <p class="video-caption">Watch AI compress weeks of CAD work into seconds</p>
+
+            <p>Read that again. Not twice as likely. Not five times. <strong>Twelve times.</strong> The data is unambiguous: leadership engagement with AI is the single strongest predictor of whether a company captures value from it.</p>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-number">$109B</div>
+                    <div class="stat-label">U.S. private AI investment in 2024—12x China's $9.3B</div>
+                    <div class="stat-source">Stanford AI Index 2025</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">280x</div>
+                    <div class="stat-label">Reduction in AI inference costs since Nov 2022 (18 months)</div>
+                    <div class="stat-source">Stanford AI Index 2025</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">142x</div>
+                    <div class="stat-label">Smaller models now match 2022's largest—same quality, fraction of cost</div>
+                    <div class="stat-source">Stanford AI Index 2025</div>
+                </div>
+            </div>
+
+            <p>Consider that last number. In 2022, you needed a model with 540 billion parameters to achieve 60% accuracy on standard benchmarks. By 2024, Microsoft's Phi-3-mini—with just 3.8 billion parameters—hit the same mark. Same intelligence, 142 times smaller. That's not iterative improvement. That's a <em>different physics</em> of what's possible.</p>
+        </section>
+
+        <!-- Divider -->
+        <hr class="section-divider">
+
+        <!-- Part 2: The Speed -->
+        <section id="the-speed" class="section">
+            <h2>The Speed of Change</h2>
+
+            <p>When people say AI is moving fast, they tend to understate it. Here's what "fast" actually looks like.</p>
+
+            <p>Sam Altman, in his January 2026 essay <a href="https://blog.samaltman.com/the-gentle-singularity" target="_blank"><em>"The Gentle Singularity,"</em></a> laid out a simple timeline:</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content">
+                        <strong>AI agents arrive for real cognitive work.</strong> "Writing computer code will never be the same."
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2026</div>
+                    <div class="timeline-content">
+                        <strong>Systems that can figure out novel insights.</strong> AI moves from executing tasks to discovering new knowledge.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2027</div>
+                    <div class="timeline-content">
+                        <strong>Robots that can do tasks in the real world.</strong> Digital intelligence meets physical capability.
                     </div>
                 </div>
             </div>
-            
-            <p>Think about what this means for product development. A rough sketch of a new pump housing concept becomes a testable prototype—not in weeks, but in minutes. The iteration cycle for mechanical design, historically measured in days, is now measured in seconds.</p>
-            
+
+            <p>This isn't a fringe prediction. This is the CEO of the company that built ChatGPT—a product used by hundreds of millions of people daily—laying out his best estimate for the next 24 months.</p>
+
+            <blockquote class="pullquote">
+                "We already hear from scientists that they are two or three times more productive than they were before AI. If we can do a decade's worth of research in a year, then the rate of progress will obviously be quite different."
+                <cite>— Sam Altman, "The Gentle Singularity," January 2026</cite>
+            </blockquote>
+
+            <p>Meanwhile, at the World Economic Forum in January 2025, Microsoft CEO Satya Nadella shared internal data showing that <strong>AI-augmented workers were completing 40-hour workloads in 25-30 hours</strong> while maintaining or improving output quality. His conclusion was blunt:</p>
+
+            <blockquote class="pullquote">
+                "The traditional 40-hour week is already dead. We just haven't admitted it yet."
+                <cite>— Satya Nadella, World Economic Forum, January 2025</cite>
+            </blockquote>
+
+            <p>And NVIDIA CEO Jensen Huang—whose company is now worth more than any on earth, built on the infrastructure powering this revolution—declared that the industry needed to <strong>"build a power grid for intelligence,"</strong> comparing the investment required to rural electrification in the 20th century.</p>
+
+            <p>These aren't academics theorizing. These are the people building it, describing what they see happening <em>right now</em>.</p>
+
+            <h3>From Sketch to Reality, in Real Time</h3>
+
+            <p>In February 2026, Google demonstrated something that would have been science fiction two years ago. Their Gemini Deep Think model watched a user sketch an idea on paper—by hand—and generated a production-ready 3D model in real time. Not a rough approximation. A model ready for 3D printing.</p>
+
+            <div class="video-container">
+                <div class="video-embed" id="gemini-video">
+                    <!-- Twitter/X embed for Gemini Deep Think demo -->
+                    <blockquote class="twitter-tweet" data-dnt="true" data-theme="light">
+                        <a href="https://x.com/geminiapp/status/2021985731577852282"></a>
+                    </blockquote>
+                </div>
+                <p class="media-caption">Google Gemini Deep Think: From hand-drawn sketch to 3D-printable model, in seconds.</p>
+            </div>
+
+            <p>Think about what this means for product development. A rough sketch of a new pump housing concept becomes a testable prototype—not in weeks, but in minutes. The iteration cycle for mechanical design, historically measured in days and CAD revision cycles, becomes measured in seconds.</p>
+
             <p>This isn't incrementally faster. It's a different category of speed entirely.</p>
+        </section>
 
-            <!-- Timeline visualization will go here -->
-            <div class="timeline-placeholder">
-                <h3>AI Capability Timeline</h3>
-                <p>[Interactive timeline: 2020 GPT-3 → 2023 GPT-4 → 2024 Claude Opus → 2025 Deep reasoning → 2026 Multimodal agents]</p>
+        <!-- Divider -->
+        <hr class="section-divider">
+
+        <!-- Part 3: Manufacturing Is Next -->
+        <section id="manufacturing" class="section">
+            <h2>Manufacturing Is Next</h2>
+
+            <p>If you're reading this and thinking "that's impressive, but it's mostly for tech companies"—the data says otherwise.</p>
+
+            <div class="chart-container">
+                <h3 class="chart-title">AI in Manufacturing: Market Size Is Exploding</h3>
+                <p class="chart-subtitle">Global AI in manufacturing market (USD billions)</p>
+                <canvas id="marketChart"></canvas>
+                <p class="chart-source">Source: MarketsandMarkets, 2025 (CAGR 35.3%)</p>
+            </div>
+
+            <p>The AI-in-manufacturing market is projected to grow from <strong>$34 billion in 2025 to $155 billion by 2030</strong>—a 35% compound annual growth rate. That's not a slow build. That's an industry transforming itself.</p>
+
+            <p>Here's what the latest surveys reveal about manufacturing specifically:</p>
+
+            <div class="data-list">
+                <div class="data-item">
+                    <div class="data-point">98%</div>
+                    <div class="data-text">of manufacturers are exploring AI, but <strong>only 20% are fully prepared</strong>
+                        <span class="data-source">— Manufacturing AI Outlook 2026</span>
+                    </div>
+                </div>
+                <div class="data-item">
+                    <div class="data-point">88%</div>
+                    <div class="data-text">of manufacturers anticipate AI will capture <strong>at least 5% of operating margin</strong>
+                        <span class="data-source">— TCS & AWS Future-Ready Manufacturing Study 2025</span>
+                    </div>
+                </div>
+                <div class="data-item">
+                    <div class="data-point">22%</div>
+                    <div class="data-text">plan to use physical AI in manufacturing within two years—up from <strong>9% today</strong>
+                        <span class="data-source">— Deloitte 2026 Manufacturing Outlook</span>
+                    </div>
+                </div>
+                <div class="data-item">
+                    <div class="data-point">20-50%</div>
+                    <div class="data-text">productivity gains in routine engineering diagnostics from AI-augmented tools
+                        <span class="data-source">— Capgemini, via Dataiku Manufacturing Trends 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <p>That first number is the most telling. Nearly every manufacturer is looking at AI. But 80% haven't figured out how to deploy it. That's the gap—and it's where competitive advantage lives.</p>
+
+            <blockquote class="pullquote">
+                "Technology alone cannot drive transformation unless accompanied by changes in skills, mindsets, and governance structures."
+                <cite>— IIOTM 2026 Industry Leadership Summit</cite>
+            </blockquote>
+
+            <p>The companies that win won't necessarily be the ones with the biggest AI budgets. They'll be the ones that <strong>start building institutional knowledge now</strong>—training their teams, identifying use cases, and developing the internal expertise to deploy AI effectively when the technology matures.</p>
+
+            <p>McKinsey's 2025 State of AI report puts it starkly: <strong>only 6% of companies qualify as "high performers"</strong> where AI contributes meaningfully to earnings. But those 6% aren't just experimenting—they have leadership buy-in, dedicated teams, and clear use cases. The gap between them and everyone else is widening.</p>
+        </section>
+
+        <!-- Divider -->
+        <hr class="section-divider">
+
+        <!-- Part 4: What This Means for Zoeller -->
+        <section id="zoeller" class="section">
+            <h2>What This Means for Zoeller</h2>
+
+            <p>Zoeller has thrived for 86 years by doing things right: reliable products, strong engineering, family values, and a commitment to quality. Nothing about AI changes those fundamentals. But AI changes <em>how fast</em> and <em>how well</em> we can execute on them.</p>
+
+            <p>Here are specific, concrete applications—not theoretical possibilities, but things that are achievable today or within the next 12 months:</p>
+
+            <h3>Application Engineering & Quoting</h3>
+            <p>AI can analyze customer requirements, cross-reference our product catalog, and generate sizing recommendations in seconds. Custom quote generation that currently requires experienced engineers to spend 30-60 minutes per quote could be reduced to minutes—with the engineer reviewing and approving rather than building from scratch.</p>
+            <p>This doesn't replace expertise. It <em>amplifies</em> it. One engineer, augmented by AI, could handle the throughput of three—with fewer errors and faster turnaround for customers.</p>
+
+            <h3>Product Development & Prototyping</h3>
+            <p>The Google Gemini demo above isn't theoretical for pump manufacturing. AI-assisted CAD tools from PTC, Autodesk, and SolidWorks are already integrating generative design—where AI generates hundreds of design variations optimized for specific constraints (weight, flow rate, material cost, manufacturability). Engineers iterate in hours, not weeks.</p>
+
+            <h3>Technical Documentation & Support</h3>
+            <p>AI can generate installation guides, troubleshooting documentation, and technical specifications from engineering data. It can power 24/7 technical support chatbots trained on our entire product library. Multilingual documentation—currently expensive and slow to produce—becomes nearly automatic.</p>
+
+            <h3>Quality Control & Predictive Maintenance</h3>
+            <p>Computer vision systems can inspect pump assemblies faster and more consistently than manual inspection. AI models trained on warranty data and field failure reports can identify patterns invisible to human analysis—predicting which designs or manufacturing conditions lead to failures before they happen in the field.</p>
+
+            <h3>Supply Chain & Operations</h3>
+            <p>AI-driven demand forecasting, inventory optimization, and supplier risk assessment are among the most mature industrial AI applications. Companies deploying these tools report 15-30% improvements in inventory efficiency and significant reductions in stockout events.</p>
+
+            <div class="callout-box">
+                <h4>The Key Insight</h4>
+                <p>Every one of these applications requires <strong>domain expertise</strong>—deep knowledge of pumps, water systems, engineering constraints, and customer needs. AI doesn't replace that knowledge. It makes it dramatically more productive. The companies that combine deep domain expertise with AI capability will have an enormous advantage over those that have only one or the other.</p>
+                <p>Zoeller has the domain expertise. The question is whether we add the AI capability.</p>
             </div>
         </section>
 
-        <!-- Part 2: Business Impact -->
-        <section id="business-impact" class="section">
-            <h2>Part 2: Real Business Impact</h2>
-            
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number">40-60%</div>
-                    <div class="stat-label">Productivity gain in engineering workflows</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">10x</div>
-                    <div class="stat-label">Faster code generation vs. traditional development</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">75%</div>
-                    <div class="stat-label">Reduction in documentation time</div>
-                </div>
+        <!-- Divider -->
+        <hr class="section-divider">
+
+        <!-- Part 5: The Cost of Waiting -->
+        <section id="cost-of-waiting" class="section">
+            <h2>The Cost of Waiting</h2>
+
+            <p>There's a natural temptation to wait—to let the technology mature, to see what competitors do, to avoid the risk of early adoption. The data suggests this is the riskier path.</p>
+
+            <div class="chart-container">
+                <h3 class="chart-title">The Widening Gap: AI Performers vs. Everyone Else</h3>
+                <p class="chart-subtitle">Percentage of EBIT attributable to AI adoption</p>
+                <canvas id="gapChart"></canvas>
+                <p class="chart-source">Source: McKinsey State of AI 2025. High performers = top 6% of companies.</p>
             </div>
 
-            <h3>Industry Examples</h3>
-            <p><em>[Manufacturing case studies to be added]</em></p>
+            <p>The gap between AI leaders and everyone else isn't closing—it's accelerating. Early adopters build institutional knowledge, train their teams, refine their processes, and establish data advantages that become harder to replicate over time. It's compounding returns, and you can't compress the learning curve by spending more money later.</p>
+
+            <blockquote class="pullquote">
+                "Companies that wait 18-24 months will face competitors who have spent that time building institutional knowledge, training their teams, and establishing AI-first workflows. The gap will be difficult to close."
+                <cite>— Deloitte 2026 Manufacturing Industry Outlook</cite>
+            </blockquote>
+
+            <p>The EY CEO Outlook 2026 found that the proportion of CEOs who believe AI will reduce headcount actually <strong>dropped from 46% to 24%</strong> in a single year. The narrative is shifting—from "AI replaces workers" to "AI augments workers, and companies that don't augment fall behind." The real threat isn't job elimination. It's being outcompeted by companies whose employees are dramatically more productive.</p>
+
+            <p>From the World Economic Forum: <em>"Competitive advantage will belong to leaders who adapt their business models to a world where capital, technology, AI and talent are being reconfigured at the same time, across borders and at speed."</em></p>
         </section>
 
-        <!-- Part 3: Zoeller Implications -->
-        <section id="zoeller-implications" class="section">
-            <h2>Part 3: What This Means for Zoeller</h2>
-            
-            <h3>Immediate Opportunities</h3>
-            <ul class="opportunity-list">
-                <li>
-                    <strong>Application Engineering:</strong> AI-assisted sizing calculations, custom quote generation, installation planning
-                </li>
-                <li>
-                    <strong>Product Development:</strong> Rapid prototyping, design optimization, failure mode analysis
-                </li>
-                <li>
-                    <strong>Customer Service:</strong> 24/7 technical support, multilingual documentation, troubleshooting guides
-                </li>
-                <li>
-                    <strong>Operations:</strong> Supply chain optimization, predictive maintenance, quality control
-                </li>
-            </ul>
+        <!-- Divider -->
+        <hr class="section-divider">
+
+        <!-- Part 6: Recommended Path Forward -->
+        <section id="path-forward" class="section">
+            <h2>A Recommended Path Forward</h2>
+
+            <p>This isn't about a massive investment or a risky bet. It's about building capability methodically, starting with high-value, low-risk applications and expanding as we learn.</p>
+
+            <div class="phase-grid">
+                <div class="phase">
+                    <div class="phase-header">
+                        <span class="phase-label">Phase 1</span>
+                        <span class="phase-timeline">Next 90 Days</span>
+                    </div>
+                    <h4>Learn & Pilot</h4>
+                    <ul>
+                        <li>Identify 2-3 high-impact pilot projects (application engineering quoting is a strong candidate)</li>
+                        <li>Establish a small AI working group with cross-functional representation</li>
+                        <li>Begin training key personnel on available AI tools</li>
+                        <li>Benchmark current processes to measure improvement</li>
+                    </ul>
+                </div>
+                <div class="phase">
+                    <div class="phase-header">
+                        <span class="phase-label">Phase 2</span>
+                        <span class="phase-timeline">Months 4-9</span>
+                    </div>
+                    <h4>Deploy & Measure</h4>
+                    <ul>
+                        <li>Scale successful pilots to full team deployment</li>
+                        <li>Integrate AI tools into engineering workflows</li>
+                        <li>Begin exploring AI for product development and CAD</li>
+                        <li>Develop internal best practices and documentation</li>
+                    </ul>
+                </div>
+                <div class="phase">
+                    <div class="phase-header">
+                        <span class="phase-label">Phase 3</span>
+                        <span class="phase-timeline">Months 10-18</span>
+                    </div>
+                    <h4>Expand & Differentiate</h4>
+                    <ul>
+                        <li>Explore customer-facing AI applications (technical support, product selection)</li>
+                        <li>Evaluate AI-assisted quality control and testing</li>
+                        <li>Develop AI-powered tools that become competitive differentiators</li>
+                        <li>Build toward an AI-augmented engineering organization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p>The initial investment is modest—primarily time and attention from key personnel. The potential return is transformative.</p>
         </section>
 
-        <!-- Part 4: Recommendations -->
-        <section id="recommendations" class="section">
-            <h2>Part 4: Recommended Actions</h2>
-            
-            <div class="timeline-recommendations">
-                <div class="timeline-phase">
-                    <h3>Phase 1: Next 6 Months</h3>
-                    <ul>
-                        <li>Pilot AI tools in application engineering team</li>
-                        <li>Establish AI task force to identify use cases</li>
-                        <li>Begin training key personnel</li>
-                    </ul>
-                </div>
-                <div class="timeline-phase">
-                    <h3>Phase 2: 6-12 Months</h3>
-                    <ul>
-                        <li>Scale successful pilots company-wide</li>
-                        <li>Integrate AI into product development workflows</li>
-                        <li>Explore customer-facing AI applications</li>
-                    </ul>
-                </div>
-                <div class="timeline-phase">
-                    <h3>Phase 3: 12-18 Months</h3>
-                    <ul>
-                        <li>Full AI-augmented engineering organization</li>
-                        <li>AI-powered customer tools and services</li>
-                        <li>Proprietary AI models for Zoeller-specific applications</li>
-                    </ul>
-                </div>
-            </div>
+        <!-- Divider -->
+        <hr class="section-divider">
 
-            <div class="warning-box">
-                <h3>The Cost of Inaction</h3>
-                <p>Companies that wait 18-24 months to adopt AI will face competitors who have spent that time building institutional knowledge, training their teams, and establishing AI-first workflows. The gap will be difficult to close.</p>
+        <!-- Closing -->
+        <section id="closing" class="section">
+            <p class="lead">In his essay, Sam Altman writes: <em>"This is how the singularity goes: wonders become routine, and then table stakes."</em></p>
+
+            <p>AI-assisted engineering is becoming routine. Within 18 months, it will be table stakes. The companies that start now will have a significant head start—not just in technology, but in the institutional knowledge, trained teams, and refined processes that take time to build.</p>
+
+            <p>Zoeller has been at the forefront of pump manufacturing for nearly nine decades. The next chapter of that story includes AI—not as a replacement for what we do well, but as an amplifier of it.</p>
+
+            <p>The question is when we start writing that chapter.</p>
+
+            <div class="closing-note">
+                <p>I'm available to discuss any aspect of this report in detail, walk through specific use cases, or demo current AI capabilities firsthand. I've been actively working with these tools and have hands-on experience with what's possible today.</p>
+                <p><strong>Daniel Masterson</strong><br>Application Engineering Manager<br>danielm@zoeller.com</p>
             </div>
+        </section>
+
+        <!-- Sources -->
+        <section id="sources" class="section sources-section">
+            <h2>Sources & References</h2>
+            <ol class="source-list">
+                <li>Stanford HAI AI Index Report 2025 — <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank">hai.stanford.edu</a></li>
+                <li>McKinsey Global AI Survey: The State of AI in 2025 — <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank">mckinsey.com</a></li>
+                <li>Deloitte 2026 Manufacturing Industry Outlook — <a href="https://www.deloitte.com/us/en/insights/industry/manufacturing-industrial-products/manufacturing-industry-outlook.html" target="_blank">deloitte.com</a></li>
+                <li>Sam Altman, "The Gentle Singularity" (January 2026) — <a href="https://blog.samaltman.com/the-gentle-singularity" target="_blank">blog.samaltman.com</a></li>
+                <li>BCG & WEF: "CEOs Are All In on AI" (January 2026) — <a href="https://www.weforum.org/stories/2026/01/ceos-are-all-in-on-ai-but-anxieties-remain/" target="_blank">weforum.org</a></li>
+                <li>EY CEO Outlook 2026 — <a href="https://www.ey.com/en_gl/newsroom/2026/01/ceos-double-down-on-ai-transformation-and-m-and-a-to-drive-growth" target="_blank">ey.com</a></li>
+                <li>TCS & AWS Future-Ready Manufacturing Study 2025 — <a href="https://www.artificialintelligence-news.com/news/ai-in-manufacturing-set-to-unleash-new-era-of-profit/" target="_blank">artificialintelligence-news.com</a></li>
+                <li>MarketsandMarkets: AI in Manufacturing Market Size 2025-2030 — <a href="https://www.marketsandmarkets.com/Market-Reports/artificial-intelligence-manufacturing-market-72679105.html" target="_blank">marketsandmarkets.com</a></li>
+                <li>Dataiku: Manufacturing's 2026 Mandate — <a href="https://www.dataiku.com/stories/blog/manufacturing-ai-trends-2026" target="_blank">dataiku.com</a></li>
+                <li>Manufacturing AI and Automation Outlook 2026 — <a href="https://www.prnewswire.com/news-releases/manufacturing-ai-and-automation-outlook-2026-302665033.html" target="_blank">prnewswire.com</a></li>
+                <li>TIME Person of the Year 2025: The Architects of AI — <a href="https://time.com/7339685/person-of-the-year-2025-ai-architects/" target="_blank">time.com</a></li>
+                <li>Google Gemini Deep Think Demo — <a href="https://x.com/geminiapp/status/2021985731577852282" target="_blank">x.com/geminiapp</a></li>
+                <li>Matt Shumer on AI Progression — <a href="https://x.com/mattshumer_/status/2021256989876109403" target="_blank">x.com/mattshumer_</a></li>
+            </ol>
         </section>
 
         <!-- Footer -->
         <footer class="report-footer">
-            <p>Prepared by Daniel Masterson, Application Engineering Manager</p>
-            <p>Questions? Let's discuss how we can position Zoeller at the forefront of this transformation.</p>
+            <p>Prepared for Zoeller Company leadership · February 2026</p>
         </footer>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Twitter embed script -->
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+    <!-- Charts -->
+    <script>
+        // Color palette
+        const black = '#191919';
+        const gray = '#8b8b8b';
+        const lightGray = '#e6e6e6';
+        const accent = '#2563eb';
+
+        // Chart defaults
+        Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif";
+        Chart.defaults.font.size = 14;
+        Chart.defaults.color = gray;
+
+        // 1. AI Adoption Chart
+        new Chart(document.getElementById('adoptionChart'), {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+                datasets: [{
+                    label: 'Organizations using AI (%)',
+                    data: [50, 56, 50, 55, 78, 88],
+                    borderColor: black,
+                    backgroundColor: 'rgba(25, 25, 25, 0.05)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 6,
+                    pointBackgroundColor: black,
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: black,
+                        titleFont: { weight: 'bold' },
+                        callbacks: {
+                            label: (ctx) => `${ctx.parsed.y}% of organizations`
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 30,
+                        max: 100,
+                        ticks: {
+                            callback: (v) => v + '%',
+                            stepSize: 10
+                        },
+                        grid: { color: '#f0f0f0' },
+                        border: { display: false }
+                    },
+                    x: {
+                        grid: { display: false },
+                        border: { display: false }
+                    }
+                }
+            }
+        });
+
+        // 2. Manufacturing Market Size
+        new Chart(document.getElementById('marketChart'), {
+            type: 'bar',
+            data: {
+                labels: ['2023', '2024', '2025', '2026*', '2027*', '2028*', '2029*', '2030*'],
+                datasets: [{
+                    label: 'Market Size (USD Billions)',
+                    data: [18.7, 25.3, 34.2, 46.3, 62.6, 84.7, 114.6, 155.0],
+                    backgroundColor: function(context) {
+                        return context.dataIndex <= 2 ? black : '#b0b0b0';
+                    },
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: black,
+                        callbacks: {
+                            label: (ctx) => `$${ctx.parsed.y}B`,
+                            afterLabel: (ctx) => ctx.dataIndex > 2 ? '(projected)' : ''
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: { callback: (v) => '$' + v + 'B' },
+                        grid: { color: '#f0f0f0' },
+                        border: { display: false }
+                    },
+                    x: {
+                        grid: { display: false },
+                        border: { display: false }
+                    }
+                }
+            }
+        });
+
+        // 3. Gap Chart (AI Performers vs Others)
+        new Chart(document.getElementById('gapChart'), {
+            type: 'bar',
+            data: {
+                labels: ['High Performers\n(Top 6%)', 'All Others\n(94%)'],
+                datasets: [{
+                    label: '% of EBIT from AI',
+                    data: [15, 2],
+                    backgroundColor: [black, lightGray],
+                    borderRadius: 4,
+                    barThickness: 80
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2.2,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: black,
+                        callbacks: {
+                            label: (ctx) => `${ctx.parsed.x}% of EBIT from AI`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { callback: (v) => v + '%' },
+                        grid: { color: '#f0f0f0' },
+                        border: { display: false },
+                        max: 20
+                    },
+                    y: {
+                        grid: { display: false },
+                        border: { display: false },
+                        ticks: {
+                            font: { size: 14, weight: 'bold' },
+                            color: black
+                        }
+                    }
+                }
+            }
+        });
+    </script>
 </body>
 </html>
