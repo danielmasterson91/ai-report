@@ -1,0 +1,27 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build output
+build/
+dist/
+
+# Temporary files
+*.tmp
+.cache/
+
+# Large video files (track separately or use Git LFS)
+assets/videos/*.mp4
+assets/videos/*.mov
+assets/videos/*.avi
+
+# Keep directory structure
+!assets/videos/.gitkeep
+!assets/images/.gitkeep
+!assets/charts/.gitkeep
